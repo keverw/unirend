@@ -1,4 +1,4 @@
-# Unirend v0.4.6
+# Unirend v0.4.7
 
 [![npm version](https://badge.fury.io/js/unirend.svg)](https://badge.fury.io/js/unirend)
 

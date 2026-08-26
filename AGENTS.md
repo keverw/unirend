@@ -51,6 +51,7 @@ Guidelines and constraints for AI coding agents working in this repository.
 ## Language Style
 
 - **Use American English:** Use American English spelling in code, comments, documentation, tests, and generated text. Keep existing American spellings intact and do not rewrite them to another English locale.
+- **Capitalize project names in prose:** Write Unirend and Lifecycleion capitalized wherever the name appears in ordinary text, in Markdown and in source comments and JSDoc alike. The lowercase form belongs only to identifiers, meaning install commands, import specifiers such as `lifecycleion/http-client-node` and `unirend/server`, dependency keys, file paths, heading anchors, and anything inside backticks. The README's Related Projects list is a deliberate exception, where each link label is the repository name and stays lowercase to match its siblings.
 
 ## Markdown & Prose Style
 
