@@ -137,7 +137,7 @@ type SSRRequestInternalState = FastifyRequest & {
 /**
  * Server-side HTTP transport for page-data requests.
  *
- * Uses lifecycleion's HTTPClient rather than fetch so that forwarded headers
+ * Uses Lifecycleion's HTTPClient rather than fetch so that forwarded headers
  * (including Host) are sent at the transport level — the Fetch spec forbids
  * setting Host on a Request object, so fetch silently drops it.
  *
@@ -147,7 +147,7 @@ type SSRRequestInternalState = FastifyRequest & {
  * certificate revocation lists, mTLS, SNI servername) or are dialing by IP
  * address.
  *
- * The body is passed as an object and serialized once by lifecycleion — no
+ * The body is passed as an object and serialized once by Lifecycleion — no
  * JSON stringify/parse round-trip like the browser fetch path would require.
  *
  * Redirects are disabled: an unexpected redirect from an internal service is
@@ -222,7 +222,7 @@ async function pageDataServerFetch(
     throw new Error('Page data request failed');
   }
 
-  // Wrap lifecycleion's response into NormalizedHTTPResponse so page-data-loader
+  // Wrap Lifecycleion's response into NormalizedHTTPResponse so page-data-loader
   // can handle both this path and the browser fetch path through the same interface.
   return {
     status: result.status,
@@ -237,7 +237,7 @@ async function pageDataServerFetch(
         return Array.isArray(val) ? val : val ? [val] : [];
       },
     },
-    // body is already parsed by lifecycleion — return as-is, no re-parsing needed.
+    // body is already parsed by Lifecycleion — return as-is, no re-parsing needed.
     json: () => Promise.resolve(result.body),
   };
 }

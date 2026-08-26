@@ -678,7 +678,7 @@ async function pageDataLoader({
       }
 
       // Send the page-data request — use the injected server transport when available
-      // (lifecycleion HTTPClient + NodeAdapter), otherwise fall back to fetch.
+      // (Lifecycleion HTTPClient + NodeAdapter), otherwise fall back to fetch.
       const timeoutMS = config.timeoutMS ?? DEFAULT_TIMEOUT_MS;
       const response = SSRHelpers?.serverFetch
         ? await SSRHelpers.serverFetch(

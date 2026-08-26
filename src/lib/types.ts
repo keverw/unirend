@@ -186,14 +186,14 @@ export type ResolvePageDataRequestOptions = (
 /**
  * Minimal normalized HTTP response interface shared by both transport paths.
  *
- * - Server path: built by `pageDataServerFetch` wrapping lifecycleion's response.
+ * - Server path: built by `pageDataServerFetch` wrapping Lifecycleion's response.
  * - Browser/fallback path: built by wrapping the native `fetch` `Response` in
  *   `page-data-loader.ts`. `getSetCookie` is provided via `Headers.getSetCookie?.() ?? []`
  *   since the method exists at runtime in Node 18+ and modern browsers but is not
  *   typed in TypeScript's DOM lib.
  *
  * `type` remains optional — only the fetch path sets it (`'opaqueredirect'` signals
- * a manual redirect); the server path omits it since lifecycleion doesn't follow redirects.
+ * a manual redirect); the server path omits it since Lifecycleion doesn't follow redirects.
  */
 export interface NormalizedHTTPResponse {
   status: number;
@@ -219,7 +219,7 @@ export interface SSRHelpers {
   resolvePageDataRequestOptions?: ResolvePageDataRequestOptions;
   /**
    * Server-side HTTP transport for page-data requests.
-   * Provided by the framework using lifecycleion's HTTPClient + NodeAdapter.
+   * Provided by the framework using Lifecycleion's HTTPClient + NodeAdapter.
    * Accepts the resolved URL, forwarded headers, request body object, timeout,
    * and optional NodeAdapter — returns a NormalizedHTTPResponse.
    */
